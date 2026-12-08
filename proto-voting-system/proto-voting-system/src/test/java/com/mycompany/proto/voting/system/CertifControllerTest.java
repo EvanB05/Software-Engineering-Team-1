@@ -16,7 +16,7 @@ public class CertifControllerTest {
 
     @BeforeEach
     void init(){
-        database = new Database();
+        database = new Database("jdbc:sqlite::memory:");
         controller = new CertifController(database);
     }
     @Test

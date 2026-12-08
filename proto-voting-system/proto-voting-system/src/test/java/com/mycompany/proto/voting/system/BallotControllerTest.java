@@ -10,7 +10,10 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
+/*
+*
+* @author luke
+*/
 public class BallotControllerTest {
 
     private Database database;
@@ -19,9 +22,10 @@ public class BallotControllerTest {
 
     @BeforeEach
     void setUp() {
-        database = new Database();
+        database = new Database("jdbc:sqlite::memory:");
+        database.saveElectionCandidates("E001", Arrays.asList("Candidate Alice", "Candidate Bob", "Candidate Charlie"));
         controller = new BallotController(database);
-        voterId = "voter123";
+        voterId = "voter1";
     }
 
     @Test
